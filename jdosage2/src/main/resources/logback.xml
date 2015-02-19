@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<configuration>
+
+  <property name="base.dir" value="${user.home}/.jdosage2"/>
+  <property file="${base.dir}/config.properties"/>
+
+  <appender name="STDOUT" class="ch.qos.logback.core.ConsoleAppender">
+  	<filter class="ch.qos.logback.classic.filter.ThresholdFilter">
+      <level>${log.level.console:-INFO}</level>
+    </filter>
+    <encoder>
+      <pattern>%d{HH:mm:ss.SSS} %msg%n</pattern>
+    </encoder>
+  </appender>
+
+  <appender name="FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
+  	<filter class="ch.qos.logback.classic.filter.ThresholdFilter">
+      <level>${log.level.file:-DEBUG}</level>
+    </filter>
+    <file>${base.dir}/log/jdosage.log</file>
+    <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+      <fileNamePattern>${base.dir}/log/jdosage-%d{yyyy-MM-dd}.log</fileNamePattern>
+      <maxHistory>30</maxHistory>
+    </rollingPolicy>
+    <encoder>
+      <pattern>%d{dd-MM-yyyy HH:mm:ss.SSS} %-5level %msg%n</pattern>
+    </encoder>
+  </appender>
+
+  <root level="WARN">
+    <appender-ref ref="STDOUT"/>
+  </root>
+
+  <logger name="freemarker" level="OFF"/>
+
+  <logger name="hr.fjagic.jdosage2" level="ALL">
+  	<appender-ref ref="FILE"/>
+  </logger>  
+
+</configuration>

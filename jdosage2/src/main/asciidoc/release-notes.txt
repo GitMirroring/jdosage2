@@ -1,0 +1,9 @@
+Release notes
+-------------
+
+.0.6
+- Replaced webcomic selection by wildcards with filename and group filters
+- Updated manual and build script
+
+.0.5
+- Initial release
